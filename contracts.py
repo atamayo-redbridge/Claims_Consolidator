@@ -1,4 +1,292 @@
-"23409212300": {
+from __future__ import annotations
+
+from copy import deepcopy
+from typing import Any
+
+
+CONTRACTS: dict[str, dict[str, dict[str, Any]]] = {
+    "750133": {
+        "2024": {
+            "company": "International Hospitality Services",
+            "deductible": 100000,
+            "maximum_liability": 900000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {
+                "23389637700": {
+                    "type": "laser",
+                    "deductible": 250000,
+                },
+                "23398547100": {
+                    "type": "laser",
+                    "deductible": 150000,
+                },
+            },
+        },
+        "2025": {
+            "company": "International Hospitality Services",
+            "deductible": 100000,
+            "maximum_liability": 1000000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {
+                "23389637700": {
+                    "type": "laser",
+                    "deductible": 300000,
+                },
+                "23400968000": {
+                    "type": "laser",
+                    "deductible": 200000,
+                },
+                "23389606301": {
+                    "type": "laser",
+                    "deductible": 150000,
+                },
+            },
+        },
+    },
+    "750134": {
+        "2024": {
+            "company": "CONWASTE",
+            "deductible": 150000,
+            "maximum_liability": 850000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {},
+        },
+        "2025": {
+            "company": "CONWASTE",
+            "deductible": 150000,
+            "maximum_liability": 850000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {},
+        },
+    },
+    "750102": {
+        "2025": {
+            "company": "Cardinal Health PR",
+            "deductible": 150000,
+            "maximum_liability": 850000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {
+                "23325932000": {
+                    "type": "laser",
+                    "deductible": 500000,
+                },
+                "23325936302": {
+                    "type": "laser",
+                    "deductible": 200000,
+                },
+                "23325938801": {
+                    "type": "laser",
+                    "deductible": 300000,
+                },
+                "23321395901": {
+                    "type": "laser",
+                    "deductible": 225000,
+                },
+                "23325914301": {
+                    "type": "laser",
+                    "deductible": 200000,
+                },
+            },
+        },
+        "2026": {
+            "company": "Cardinal Health PR",
+            "deductible": 150000,
+            "maximum_liability": 850000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {
+                "23325938801": {
+                    "type": "laser",
+                    "deductible": 350000,
+                },
+                "23395124702": {
+                    "type": "laser",
+                    "deductible": 360000,
+                },
+                "23395114800": {
+                    "type": "laser",
+                    "deductible": 250000,
+                },
+            },
+        },
+    },
+    "750136": {
+        "2025": {
+            "company": "FENWAL INTERNATIONAL INC",
+            "deductible": 125000,
+            "maximum_liability": 875000,
+            "covered_benefits": ["MED", "DENT"],
+            "member_rules": {},
+            "notes": (
+                "A 2025 laser exists, but the Member ID "
+                "and amount are pending."
+            ),
+        },
+        "2026": {
+            "company": "FENWAL INTERNATIONAL INC",
+            "deductible": 125000,
+            "maximum_liability": 875000,
+            "covered_benefits": ["MED", "DENT"],
+            "member_rules": {
+                "23414805502": {
+                    "type": "excluded",
+                }
+            },
+        },
+    },
+    "750132": {
+        "2024": {
+            "company": "Grupo Cooperativo Seguros Multiples",
+            "deductible": 100000,
+            "maximum_liability": 900000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {
+                "23382390001": {
+                    "type": "excluded",
+                },
+                "23382407600": {
+                    "type": "laser",
+                    "deductible": 150000,
+                },
+            },
+        },
+        "2025": {
+            "company": "Grupo Cooperativo Seguros Multiples",
+            "deductible": 100000,
+            "maximum_liability": 900000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {
+                "23382390001": {
+                    "type": "excluded",
+                },
+                "23382407600": {
+                    "type": "laser",
+                    "deductible": 150000,
+                },
+            },
+        },
+        "2026": {
+            "company": "Grupo Cooperativo Seguros Multiples",
+            "deductible": 100000,
+            "maximum_liability": 900000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {
+                "23382390001": {
+                    "type": "excluded",
+                },
+                "23304670301": {
+                    "type": "laser",
+                    "deductible": 200000,
+                },
+                "23382390600": {
+                    "type": "laser",
+                    "deductible": 200000,
+                },
+                "23395758600": {
+                    "type": "laser",
+                    "deductible": 225000,
+                },
+                "23382407600": {
+                    "type": "laser",
+                    "deductible": 200000,
+                },
+            },
+        },
+    },
+    "750101": {
+        "2025": {
+            "company": "National University College",
+            "deductible": 100000,
+            "maximum_liability": 900000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {},
+        }
+    },
+    "750109": {
+        "2025": {
+            "company": "Oriental Bank",
+            "deductible": 175000,
+            "maximum_liability": 1000000,
+            "covered_benefits": ["MED", "RX", "DENT"],
+            "member_rules": {
+                "23397560700": {
+                    "type": "laser",
+                    "deductible": 500000,
+                },
+                "23397485400": {
+                    "type": "laser",
+                    "deductible": 500000,
+                },
+                "23397502801": {
+                    "type": "laser",
+                    "deductible": 250000,
+                },
+                "23397483300": {
+                    "type": "laser",
+                    "deductible": 250000,
+                },
+            },
+        }
+    },
+    "750093": {
+        "2024": {
+            "company": "Universal Group",
+            "deductible": 150000,
+            "maximum_liability": 1000000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {
+                "23383276501": {
+                    "type": "excluded",
+                }
+            },
+        },
+        "2025": {
+            "company": "Universal Group",
+            "deductible": 200000,
+            "maximum_liability": 2000000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {
+                "23390024204": {
+                    "type": "laser",
+                    "deductible": 200000,
+                },
+                "23276817500": {
+                    "type": "laser",
+                    "deductible": 200000,
+                },
+                "23408941000": {
+                    "type": "laser",
+                    "deductible": 500000,
+                },
+                "23383276501": {
+                    "type": "excluded",
+                },
+            },
+        },
+    },
+    "750096": {
+        "2026": {
+            "company": "Walmart",
+            "deductible": 125000,
+            "maximum_liability": 875000,
+            "covered_benefits": ["MED", "RX"],
+            "member_rules": {},
+        }
+    },
+}
+
+
+LIBERTY_YEARS = {
+    "2024": {
+        "company": "Liberty Communications of PR",
+        "deductible": 200000,
+        "maximum_liability": 800000,
+        "covered_benefits": ["MED", "RX"],
+        "member_rules": {
+            "23409445301": {
+                "type": "laser",
+                "deductible": 350000,
+            },
+            "23409212300": {
                 "type": "laser",
                 "deductible": 350000,
             },
